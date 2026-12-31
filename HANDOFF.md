@@ -10,7 +10,7 @@
 - **技术栈**：Tauri 2（Rust）+ React 18 + TypeScript + Vite + Monaco（只读）+ tree-sitter + SQLite（WAL）+ d3-force/Canvas。
 - **许可证**：MIT（见 `LICENSE`）；内置字体 OFL 许可证见 `LICENSES/`。
 - **公开仓库**：`https://github.com/Guchigagu/AXONCODE-STUDIO`（创建并推送后生效；若地址未确认，请以 GitHub 实际仓库为准）。
-- **本地代码根**：`d:\PROJECT\AXONCODE_PROJ#2`（路径含 `#`，启动脚本 `scripts/vite-launch.mjs` 已处理，见 08 文档）。
+- **本地代码根**：`D:\work\repo#1`（路径含 `#`，启动脚本 `scripts/vite-launch.mjs` 已处理，见 08 文档）。
 - **最近验证基线**：真实 DeepSeek 4 文件端到端 4/4 成功；14k 行大文件伪代码首屏 0.57s（热）/1.57s（冷）、源码页 0.15–0.23s；摘要与 `logs/scan.log`、`ai-usage.log` 逐项对账一致；1024×700 与最大化逐页自检无横向溢出/裁剪。详见 `07-已知限制与未完成项.md` 第 5 节。
 
 ## 2. 文档地图（`docs/handoff/`）
@@ -43,7 +43,7 @@
 | 步骤 | 状态 |
 | --- | --- |
 | ① 写交接文档（本文件 + `docs/handoff/01~10`） | **已完成（当前）**；新文档尚未提交，可确认后 commit/push |
-| ② 创建/推送 GitHub 公开仓库 `AXONCODE-STUDIO` | 进行中；以本文件末尾「推送记录」为准 |
+| ② 创建/推送 GitHub 公开仓库 `AXONCODE-STUDIO` | **已完成**（公开仓库已创建并推送 main；见第 6 节「推送记录」） |
 | ③ 按确认后的清单删除本地源码/依赖/产物并整理剩余文件 | **未开始**，必须等用户确认推送成功并再次确认清单，且先做完整备份 |
 
 ## 4. 删除代码后：如何从 GitHub 恢复并继续开发
@@ -77,10 +77,10 @@ npm run tauri dev
 
 ### 方式 B：使用本地保留的 `.git` 直接还原（无需网络）
 
-精简后若保留了 `d:\PROJECT\AXONCODE_PROJ#2\.git` 与最小工程文件：
+精简后若保留了 `D:\work\repo#1\.git` 与最小工程文件：
 
 ```powershell
-cd "d:\PROJECT\AXONCODE_PROJ#2"
+cd "D:\work\repo#1"
 git status                 # 查看被删除/改动的跟踪文件
 git checkout -- .          # 用本地 Git 历史恢复全部已跟踪源码/文档/截图
 # docs/brand、PROJECT.md 未入 Git，需从保留目录或备份包恢复
@@ -105,7 +105,7 @@ cargo build --release --manifest-path src-tauri/Cargo.toml
 
 - **保留**：`HANDOFF.md`、`README.md`、`LICENSE`、`docs/`（handoff/design/screenshots/brand）、`LICENSES/`、`PROJECT.md`（本地私有日志，待确认）、`.gitignore`、`.git/`（建议保留以便还原）、最小工程骨架：`index.html`、`package.json`、`package-lock.json`、`tsconfig.json`、`tsconfig.node.json`、`vite.config.ts`、`scripts/vite-launch.mjs`、`src-tauri/{Cargo.toml,Cargo.lock,build.rs,tauri.conf.json,capabilities/,icons/}`。
 - **删除**：`src/`、`src-tauri/src/`、`node_modules/`（约 199MB）、`dist/`（约 26MB）、`src-tauri/target/`（约 8.5GB）、`src-tauri/gen/`、`.trae/`。
-- **工作区外临时产物**（`D:\TEMP` 的样例工程/脚本/证据、`%LOCALAPPDATA%\AXONCODE STUDIO\` 应用数据）默认不删，需另行确认；详见 `10` 第 3 节。
+- **工作区外临时产物**（`<临时目录>` 的样例工程/脚本/证据、`%LOCALAPPDATA%\AXONCODE STUDIO\` 应用数据）默认不删，需另行确认；详见 `10` 第 3 节。
 - **第二步执行前必须**：确认 GitHub 推送成功 → 生成完整备份压缩包（建议含源码/文档/品牌/.git，排除可再生的 node_modules/dist/target/gen，记录路径+大小+SHA256）→ 用户逐项确认 → 再删除。删除尚未开始。
 
 ## 6. 推送与备份记录
