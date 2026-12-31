@@ -110,13 +110,18 @@ cargo build --release --manifest-path src-tauri/Cargo.toml
 
 ## 6. 推送与备份记录
 
-### 推送记录（推送后回填）
+### 推送记录（已推送）
 
-- 仓库地址：`https://github.com/Guchigagu/AXONCODE-STUDIO`（待推送确认）
+- 仓库地址：`https://github.com/Guchigagu/AXONCODE-STUDIO`（公开）
+- 仓库描述：面向学生的 Windows 桌面代码阅读器：伪代码树、学习导览与关系图谱
 - 默认分支：`main`
-- 首次提交：`4d71893 feat: AXONCODE STUDIO 首个公开版本（只读代码阅读器）`
-- 本批交接文档提交：待提交（`HANDOFF.md`、`docs/handoff/*`）
-- 远端文件数/体检结论：推送后回填
+- 推送方式说明：开发机未安装 `gh`，且本网络环境访问 `github.com:443` 超时；仓库创建与提交推送通过 GitHub REST API 完成（凭据来自 Windows 凭据管理器，全程未打印令牌、未写入文件/URL/日志）。因此历史中有 1 个用于初始化空仓库的 bootstrap 提交：
+  - 引导提交：`ff655dd` `chore: bootstrap repository for API push`
+  - 首个版本：本地 `4d71893` ↔ 远端 `61b9364`（tree `68340a33…`，90 个文件，树与文件内容完全一致）
+  - 交接文档：本地 `3d1b0fe` ↔ 远端 `16083a6`（tree `83e5de70…`，101 个文件，树与文件内容完全一致）
+  - 后续「文档路径脱敏 + 本记录更新」提交为当前远端最新 `main`；远端共 **101 个文件**，与本地 HEAD 逐文件 blob SHA 一致（仅提交父链因引导提交不同，导致提交 SHA 不同）。
+- 远端体检结论：101 个文件全部通过复查——无 API Key/token/密码/QQ 邮箱/个人绝对路径/内部样例名；不含 `PROJECT.md`、`docs/brand/`、`.trae/`、`node_modules/`、`dist/`、`src-tauri/target/`、`*.db`、`*.exe`、日志或安装包；README 引用的 6 张截图均存在且为有效 JPEG。
+- 本地 `origin`：`https://github.com/Guchigagu/AXONCODE-STUDIO.git`（干净 URL，不含凭据）。若本机仍需重新推送：在可访问 `github.com:443` 的网络直接 `git push origin main`；当前网络仅 `api.github.com` 可达，可用 GitHub API 追加提交，或恢复网络后再推送。
 
 ### 备份记录（第二步执行前回填）
 
