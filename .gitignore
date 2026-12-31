@@ -1,0 +1,49 @@
+# 依赖与构建产物
+node_modules/
+dist/
+src-tauri/target/
+src-tauri/gen/
+*.exe
+*.msi
+*.msi.sig
+*.nsis
+*.nsis.zip
+*.sig
+*.zip
+
+# 缓存、数据库与日志
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+.cache/
+coverage/
+__pycache__/
+*.log
+.DS_Store
+Thumbs.db
+
+# 本地配置、密钥与凭据
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+*.local
+config.local.json
+secrets.json
+credentials.json
+*.secret
+*api-key*
+apikey*
+
+# 工作日志 / 内部素材 / 工具附件（不进入公开仓库）
+PROJECT.md
+.trae/
+docs/brand/
+
+# 临时脚本产物
+*.tmp
+scratch/
