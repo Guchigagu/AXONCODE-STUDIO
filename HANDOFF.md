@@ -1,6 +1,6 @@
 # AXONCODE STUDIO 交接入口（HANDOFF）
 
-> **当前阶段：仅完成第一步（交接文档）。删除代码/文件的操作尚未开始，等待用户确认删除清单并再次确认后执行。**
+> **当前阶段：第二步已完成（删除与整理，2026-12-31）。本地工作区仅保留文档、品牌/图标资源、许可证、交接入口与 `.git`；源码与工程文件以远端仓库为准：`https://github.com/Guchigagu/AXONCODE-STUDIO`。未做本地备份。**
 > 本文件是总入口：先读这里，再按需进入 `docs/handoff/` 对应文档；后续任何 AI 接手开发，请先读完 `09-改动前必读约束清单.md`。
 
 ## 1. 项目速览
@@ -9,7 +9,7 @@
 - **定位**：面向非技术用户与新手开发者的 Windows 桌面**只读**项目阅读器：打开本地代码库，生成中文路线图、块级伪代码、学习导览与关系图谱。
 - **技术栈**：Tauri 2（Rust）+ React 18 + TypeScript + Vite + Monaco（只读）+ tree-sitter + SQLite（WAL）+ d3-force/Canvas。
 - **许可证**：MIT（见 `LICENSE`）；内置字体 OFL 许可证见 `LICENSES/`。
-- **公开仓库**：`https://github.com/Guchigagu/AXONCODE-STUDIO`（创建并推送后生效；若地址未确认，请以 GitHub 实际仓库为准）。
+- **公开仓库**：`https://github.com/Guchigagu/AXONCODE-STUDIO`（公开，默认分支 `main`，101 个文件；删除本地源码后**代码以该仓库为准**）。
 - **本地代码根**：`D:\work\repo#1`（路径含 `#`，启动脚本 `scripts/vite-launch.mjs` 已处理，见 08 文档）。
 - **最近验证基线**：真实 DeepSeek 4 文件端到端 4/4 成功；14k 行大文件伪代码首屏 0.57s（热）/1.57s（冷）、源码页 0.15–0.23s；摘要与 `logs/scan.log`、`ai-usage.log` 逐项对账一致；1024×700 与最大化逐页自检无横向溢出/裁剪。详见 `07-已知限制与未完成项.md` 第 5 节。
 
@@ -42,9 +42,9 @@
 
 | 步骤 | 状态 |
 | --- | --- |
-| ① 写交接文档（本文件 + `docs/handoff/01~10`） | **已完成（当前）**；新文档尚未提交，可确认后 commit/push |
+| ① 写交接文档（本文件 + `docs/handoff/01~10`） | **已完成**（已提交并推送至 GitHub） |
 | ② 创建/推送 GitHub 公开仓库 `AXONCODE-STUDIO` | **已完成**（公开仓库已创建并推送 main；见第 6 节「推送记录」） |
-| ③ 按确认后的清单删除本地源码/依赖/产物并整理剩余文件 | **未开始**，必须等用户确认推送成功并再次确认清单，且先做完整备份 |
+| ③ 按确认后的清单删除本地源码/依赖/产物并整理剩余文件 | **已完成（2026-12-31）**：已按确认清单删除源码/工程文件/依赖/构建产物/缓存并清理临时产物；**未做本地备份，代码以远端仓库为准**；详见第 5 节与 `10` 文档第 8 节 |
 
 ## 4. 删除代码后：如何从 GitHub 恢复并继续开发
 
@@ -70,26 +70,25 @@ npm run tauri dev
 # 或运行 release：src-tauri\target\release\axoncode-studio.exe
 ```
 
-- 仓库包含源码、`docs/`（design/handoff/screenshots）、`README.md`、`LICENSE`、`LICENSES/`、图标与最小工程文件。
-- 仓库**不包含** `PROJECT.md`、`docs/brand/`、`.trae/`、构建产物、缓存、日志、测试样例；这些由本地备份包/原保留目录恢复：
-  - 若保留了本地 `docs/brand/`、`PROJECT.md`：直接复制回克隆目录即可（不进 Git）。
-  - 若都没了：从删除前的备份压缩包解压（位置见 `10` 文档第 4 节 / 本文件「备份记录」）。
+- 仓库包含源码、工程文件、`docs/`（design/handoff/screenshots）、`LICENSES/`、`README.md`、`LICENSE`、图标与最小工程骨架（`index.html`、`package*.json`、`tsconfig*`、`vite.config.ts`、`scripts/vite-launch.mjs`、`src-tauri/`）。
+- 仓库**不包含** `PROJECT.md`、`docs/brand/`、`.trae/`、构建产物、缓存、日志、测试样例。
+- 删除后**未做本地备份**，代码以远端仓库为准；`PROJECT.md` 与 `docs/brand/` 未入公开仓库，仅保留在本地工作区（直接复制回克隆目录即可，不进 Git；若本地也丢失则无法从远端恢复）。
 
 ### 方式 B：使用本地保留的 `.git` 直接还原（无需网络）
 
-精简后若保留了 `D:\work\repo#1\.git` 与最小工程文件：
+精简后本地仍保留 `D:\work\repo#1\.git`（**未做本地备份，代码以远端仓库为准**；本地 `.git` 历史同样保留完整源码树）：
 
 ```powershell
 cd "D:\work\repo#1"
-git status                 # 查看被删除/改动的跟踪文件
-git checkout -- .          # 用本地 Git 历史恢复全部已跟踪源码/文档/截图
-# docs/brand、PROJECT.md 未入 Git，需从保留目录或备份包恢复
+git status                 # 查看被删除的跟踪文件
+git checkout -- .          # 用本地 Git 历史恢复全部已跟踪源码/工程文件/文档/截图
+# docs/brand、PROJECT.md 未入 Git，但已原样保留在本地，无需恢复
 npm ci
 npm run build
 cargo build --release --manifest-path src-tauri/Cargo.toml
 ```
 
-> 若已执行 `git checkout -- .` 还原过，再确认远端一致后可 `git pull --rebase` 同步后续提交。**在 GitHub 推送尚未确认成功前，切勿删除本地 `.git` 或整目录**。
+> 删除只发生在工作区、未提交，因此 `.git` 历史与远端仓库保留完整源码；还原后再确认远端一致可 `git pull --rebase` 同步后续提交。
 
 ### 恢复后继续开发
 
@@ -99,14 +98,14 @@ cargo build --release --manifest-path src-tauri/Cargo.toml
 4. 已知待办见 `07` 第 6 节（JS 多段模块初始化、单行大 JSON 分块、伪代码虚拟化、路线图/导览缓存、右栏窄屏抽屉、模型页列表复核、自动化测试等）。
 5. 提交前跑仓库体检（禁提交 Key/邮箱/本机路径/PROJECT.md/构建产物/exe/缓存），作者使用 GitHub noreply 邮箱。
 
-## 5. 保留 / 删除清单草案（摘要）
+## 5. 保留 / 删除结果（已执行）
 
-> 完整逐项清单、估算体积、备份方案与待确认问题见 [10-保留与删除清单草案.md](docs/handoff/10-保留与删除清单草案.md)。**当前未删除任何文件。**
+> 完整逐项清单、执行记录与恢复验证见 [10-保留与删除清单草案.md](docs/handoff/10-保留与删除清单草案.md)。**第二步已于 2026-12-31 执行完成；未做本地备份，代码以远端仓库为准（`https://github.com/Guchigagu/AXONCODE-STUDIO`）。**
 
-- **保留**：`HANDOFF.md`、`README.md`、`LICENSE`、`docs/`（handoff/design/screenshots/brand）、`LICENSES/`、`PROJECT.md`（本地私有日志，待确认）、`.gitignore`、`.git/`（建议保留以便还原）、最小工程骨架：`index.html`、`package.json`、`package-lock.json`、`tsconfig.json`、`tsconfig.node.json`、`vite.config.ts`、`scripts/vite-launch.mjs`、`src-tauri/{Cargo.toml,Cargo.lock,build.rs,tauri.conf.json,capabilities/,icons/}`。
-- **删除**：`src/`、`src-tauri/src/`、`node_modules/`（约 199MB）、`dist/`（约 26MB）、`src-tauri/target/`（约 8.5GB）、`src-tauri/gen/`、`.trae/`。
-- **工作区外临时产物**（`<临时目录>` 的样例工程/脚本/证据、`%LOCALAPPDATA%\AXONCODE STUDIO\` 应用数据）默认不删，需另行确认；详见 `10` 第 3 节。
-- **第二步执行前必须**：确认 GitHub 推送成功 → 生成完整备份压缩包（建议含源码/文档/品牌/.git，排除可再生的 node_modules/dist/target/gen，记录路径+大小+SHA256）→ 用户逐项确认 → 再删除。删除尚未开始。
+- **保留**：`HANDOFF.md`、`README.md`、`LICENSE`、`LICENSES/`、`PROJECT.md`、`.gitignore`、`docs/`（handoff/design/screenshots/brand）、`.git/`（共 306 个文件，约 6.91 MB）。
+- **已删除**：`src/`、`src-tauri/`（含 `src/`、`target/`、`gen/`、`capabilities/`、`icons/`、`Cargo.toml`、`Cargo.lock`、`build.rs`、`tauri.conf.json`；图标在 `docs/brand/final/` 有 SHA256 相同的副本）、`node_modules/`、`dist/`、`scripts/`、`.trae/`、`index.html`、`package.json`、`package-lock.json`、`tsconfig.json`、`tsconfig.node.json`、`vite.config.ts`（删除前 18,925 个文件 / 8,756.3 MB → 删除后 306 个文件 / 6.91 MB）。
+- **工作区外清理**：`<临时目录>` 下本项目的样例工程、临时脚本与截图证据，以及 `%LOCALAPPDATA%\AXONCODE STUDIO\` 应用数据与缓存；Windows 凭据管理器中的 `provider:*` 凭据未改动。
+- **恢复方式**：方式 A 从 `https://github.com/Guchigagu/AXONCODE-STUDIO` 全新克隆；方式 B 用本地保留的 `.git` 执行 `git checkout -- .`（见第 4 节）。
 
 ## 6. 推送与备份记录
 
@@ -119,12 +118,14 @@ cargo build --release --manifest-path src-tauri/Cargo.toml
   - 引导提交：`ff655dd` `chore: bootstrap repository for API push`
   - 首个版本：本地 `4d71893` ↔ 远端 `61b9364`（tree `68340a33…`，90 个文件，树与文件内容完全一致）
   - 交接文档：本地 `3d1b0fe` ↔ 远端 `16083a6`（tree `83e5de70…`，101 个文件，树与文件内容完全一致）
-  - 后续「文档路径脱敏 + 本记录更新」提交为当前远端最新 `main`；远端共 **101 个文件**，与本地 HEAD 逐文件 blob SHA 一致（仅提交父链因引导提交不同，导致提交 SHA 不同）。
+  - 交接文档成熟版：本地 `466a4bd` ↔ 远端 `3a6f664`（tree `1a208444…`，101 个文件）
+  - 推送记录回填：本地 `496ee1d` ↔ 远端 `e5dc2f9`（tree `2f713a4e…`，101 个文件）
+  - 第二步清理记录提交：本地 `main` 新增仅更新文档的提交（`HANDOFF.md` 与 `docs/handoff/10-保留与删除清单草案.md`；工作区删除不提交，源码仍完整保留在 Git 历史与远端），已通过 GitHub API 同步到远端 `main`，远端树与本地 HEAD 逐文件一致（101 个文件）。
 - 远端体检结论：101 个文件全部通过复查——无 API Key/token/密码/QQ 邮箱/个人绝对路径/内部样例名；不含 `PROJECT.md`、`docs/brand/`、`.trae/`、`node_modules/`、`dist/`、`src-tauri/target/`、`*.db`、`*.exe`、日志或安装包；README 引用的 6 张截图均存在且为有效 JPEG。
 - 本地 `origin`：`https://github.com/Guchigagu/AXONCODE-STUDIO.git`（干净 URL，不含凭据）。若本机仍需重新推送：在可访问 `github.com:443` 的网络直接 `git push origin main`；当前网络仅 `api.github.com` 可达，可用 GitHub API 追加提交，或恢复网络后再推送。
 
-### 备份记录（第二步执行前回填）
+### 备份记录（未做本地备份）
 
-- 备份压缩包路径：尚未执行
-- 大小 / 文件数 / SHA256：尚未执行
-- 备份时间：尚未执行
+- 本地备份压缩包：**未做**（用户确认取消：「不需要备份压缩包，代码已经在远端仓库里，直接删即可」；压缩中途产生的临时压缩包已删除）。
+- **未做本地备份，代码以远端仓库为准**：`https://github.com/Guchigagu/AXONCODE-STUDIO`（公开，`main`，101 个文件）；本地保留的 `.git` 历史与远端同一棵源码树，可离线 `git checkout -- .` 还原。
+- 未入公开仓库的 `PROJECT.md`、`docs/brand/` 仅保留在本地工作区，无额外备份副本。
