@@ -1,0 +1,125 @@
+# AXONCODE STUDIO 交接入口（HANDOFF）
+
+> **当前阶段：仅完成第一步（交接文档）。删除代码/文件的操作尚未开始，等待用户确认删除清单并再次确认后执行。**
+> 本文件是总入口：先读这里，再按需进入 `docs/handoff/` 对应文档；后续任何 AI 接手开发，请先读完 `09-改动前必读约束清单.md`。
+
+## 1. 项目速览
+
+- **项目名**：AXONCODE STUDIO
+- **定位**：面向非技术用户与新手开发者的 Windows 桌面**只读**项目阅读器：打开本地代码库，生成中文路线图、块级伪代码、学习导览与关系图谱。
+- **技术栈**：Tauri 2（Rust）+ React 18 + TypeScript + Vite + Monaco（只读）+ tree-sitter + SQLite（WAL）+ d3-force/Canvas。
+- **许可证**：MIT（见 `LICENSE`）；内置字体 OFL 许可证见 `LICENSES/`。
+- **公开仓库**：`https://github.com/Guchigagu/AXONCODE-STUDIO`（创建并推送后生效；若地址未确认，请以 GitHub 实际仓库为准）。
+- **本地代码根**：`d:\PROJECT\AXONCODE_PROJ#2`（路径含 `#`，启动脚本 `scripts/vite-launch.mjs` 已处理，见 08 文档）。
+- **最近验证基线**：真实 DeepSeek 4 文件端到端 4/4 成功；14k 行大文件伪代码首屏 0.57s（热）/1.57s（冷）、源码页 0.15–0.23s；摘要与 `logs/scan.log`、`ai-usage.log` 逐项对账一致；1024×700 与最大化逐页自检无横向溢出/裁剪。详见 `07-已知限制与未完成项.md` 第 5 节。
+
+## 2. 文档地图（`docs/handoff/`）
+
+| 文档 | 内容 | 什么时候读 |
+| --- | --- | --- |
+| [01-项目定位与边界.md](docs/handoff/01-项目定位与边界.md) | 一句话定位、目标用户、只读/隐私/平台/语言边界、交付状态 | 第一次接手、对外介绍、判断需求是否越界 |
+| [02-架构与模块职责.md](docs/handoff/02-架构与模块职责.md) | 进程结构、Rust 各模块与前端各组件职责、Tauri 命令一览、扫描数据流 | 定位改哪个文件 |
+| [03-数据模型与数据库.md](docs/handoff/03-数据模型与数据库.md) | 数据目录、localStorage 键、SQLite 全表结构、核心结构体、缓存与失效规则 | 改数据/表/缓存/设置 |
+| [04-扫描与AI调用链路.md](docs/handoff/04-扫描与AI调用链路.md) | 五阶段扫描、候选与并发/重试/预算、提示词版本与约束、`validate_response` 校验规则、用量/费用/日志口径 | 改扫描、提示词、模型适配、费用 |
+| [05-界面结构与交互规则.md](docs/handoff/05-界面结构与交互规则.md) | 三栏布局、响应式断点、伪代码树几何规则、Monaco、图谱力场与三态、导览说明卡、扫描弹窗、设置、自检清单 | 改 UI/交互/样式/图谱 |
+| [06-启动与开发指南.md](docs/handoff/06-启动与开发指南.md) | 新环境依赖安装、拉取、dev/build 命令、首次启动、数据位置与重置、纯命令行构建验收 | 新环境跑起来 / 从零恢复 |
+| [07-已知限制与未完成项.md](docs/handoff/07-已知限制与未完成项.md) | 平台/解析/校验/性能/UI 限制与待办、历史验收基线、收尾待办 | 评估需求可行性、避免重复踩坑 |
+| [08-常见坑与排障.md](docs/handoff/08-常见坑与排障.md) | `#` 路径、Monaco NBSP/滚动、树线几何、大文件折叠、力导向参数、DB 迁移、校验/缓存/日志坑、调试端口/进程坑、定位表 | 出问题先查这里 |
+| [09-改动前必读约束清单.md](docs/handoff/09-改动前必读约束清单.md) | 安全/数据/AI/UI/工程硬约束 + 禁止的省事改法（checkbox 清单） | **任何改动前必读** |
+| [10-保留与删除清单草案.md](docs/handoff/10-保留与删除清单草案.md) | 逐项路径的保留/删除清单、备份方案、剩余结构、待确认问题 | 用户确认删除前 |
+
+其它文档：
+
+- [README.md](README.md)：公开项目说明与截图（面向使用者/贡献者）。
+- [LICENSE](LICENSE)：MIT 许可证。
+- `LICENSES/`：内置字体 OFL 许可证。
+- `docs/design/01-设计书.md`、`docs/design/02-优化方案.md`：历史设计与优化背景（内部设计记录，已清洗私有项目名）。
+- `docs/screenshots/`：6 张脱敏运行截图（README 引用）。
+- `docs/brand/`：品牌与图标资源（final / candidates / archive，不进入公开仓库）。
+- `PROJECT.md`（本地）：内部开发日志/验收原始记录（含本机路径与内部项目名，**已 `.gitignore`，不进入公开仓库**）。
+
+## 3. 三步状态
+
+| 步骤 | 状态 |
+| --- | --- |
+| ① 写交接文档（本文件 + `docs/handoff/01~10`） | **已完成（当前）**；新文档尚未提交，可确认后 commit/push |
+| ② 创建/推送 GitHub 公开仓库 `AXONCODE-STUDIO` | 进行中；以本文件末尾「推送记录」为准 |
+| ③ 按确认后的清单删除本地源码/依赖/产物并整理剩余文件 | **未开始**，必须等用户确认推送成功并再次确认清单，且先做完整备份 |
+
+## 4. 删除代码后：如何从 GitHub 恢复并继续开发
+
+> 删除的是「工作区里的大部分源码/依赖/产物」，**不是删掉 GitHub 仓库**。恢复只需要 Git + 网络 + 基础工具链。
+
+### 方式 A：从 GitHub 全新克隆（推荐，干净环境）
+
+```powershell
+# 1) 安装依赖（Node 20+、Rust stable + MSVC Build Tools、WebView2，见 06 文档）
+winget install Rustlang.Rustup      # 若未安装 Rust
+
+# 2) 克隆公开仓库（公开仓库无需登录；私有需先 gh auth login 或配置 PAT/SSH）
+git clone https://github.com/Guchigagu/AXONCODE-STUDIO.git
+cd AXONCODE-STUDIO
+
+# 3) 安装依赖并构建
+npm ci
+npm run build
+cargo build --release --manifest-path src-tauri/Cargo.toml
+
+# 4) 启动
+npm run tauri dev
+# 或运行 release：src-tauri\target\release\axoncode-studio.exe
+```
+
+- 仓库包含源码、`docs/`（design/handoff/screenshots）、`README.md`、`LICENSE`、`LICENSES/`、图标与最小工程文件。
+- 仓库**不包含** `PROJECT.md`、`docs/brand/`、`.trae/`、构建产物、缓存、日志、测试样例；这些由本地备份包/原保留目录恢复：
+  - 若保留了本地 `docs/brand/`、`PROJECT.md`：直接复制回克隆目录即可（不进 Git）。
+  - 若都没了：从删除前的备份压缩包解压（位置见 `10` 文档第 4 节 / 本文件「备份记录」）。
+
+### 方式 B：使用本地保留的 `.git` 直接还原（无需网络）
+
+精简后若保留了 `d:\PROJECT\AXONCODE_PROJ#2\.git` 与最小工程文件：
+
+```powershell
+cd "d:\PROJECT\AXONCODE_PROJ#2"
+git status                 # 查看被删除/改动的跟踪文件
+git checkout -- .          # 用本地 Git 历史恢复全部已跟踪源码/文档/截图
+# docs/brand、PROJECT.md 未入 Git，需从保留目录或备份包恢复
+npm ci
+npm run build
+cargo build --release --manifest-path src-tauri/Cargo.toml
+```
+
+> 若已执行 `git checkout -- .` 还原过，再确认远端一致后可 `git pull --rebase` 同步后续提交。**在 GitHub 推送尚未确认成功前，切勿删除本地 `.git` 或整目录**。
+
+### 恢复后继续开发
+
+1. 读 `09-改动前必读约束清单.md`（硬约束）、`02`（模块职责）、`03`/`04`（数据与 AI 链路）。
+2. 配置 API Key：启动应用向导或设置页（默认 DeepSeek）；Key 存 Windows 凭据管理器，不写配置。
+3. 修改后按 `06` 第 6/7 节构建与从零验证；UI 改动按 `05` 第 8 节两档自检；涉及数据/AI 口径改动必须核对 `scan.log` 与 `ai-usage.log` 对账。
+4. 已知待办见 `07` 第 6 节（JS 多段模块初始化、单行大 JSON 分块、伪代码虚拟化、路线图/导览缓存、右栏窄屏抽屉、模型页列表复核、自动化测试等）。
+5. 提交前跑仓库体检（禁提交 Key/邮箱/本机路径/PROJECT.md/构建产物/exe/缓存），作者使用 GitHub noreply 邮箱。
+
+## 5. 保留 / 删除清单草案（摘要）
+
+> 完整逐项清单、估算体积、备份方案与待确认问题见 [10-保留与删除清单草案.md](docs/handoff/10-保留与删除清单草案.md)。**当前未删除任何文件。**
+
+- **保留**：`HANDOFF.md`、`README.md`、`LICENSE`、`docs/`（handoff/design/screenshots/brand）、`LICENSES/`、`PROJECT.md`（本地私有日志，待确认）、`.gitignore`、`.git/`（建议保留以便还原）、最小工程骨架：`index.html`、`package.json`、`package-lock.json`、`tsconfig.json`、`tsconfig.node.json`、`vite.config.ts`、`scripts/vite-launch.mjs`、`src-tauri/{Cargo.toml,Cargo.lock,build.rs,tauri.conf.json,capabilities/,icons/}`。
+- **删除**：`src/`、`src-tauri/src/`、`node_modules/`（约 199MB）、`dist/`（约 26MB）、`src-tauri/target/`（约 8.5GB）、`src-tauri/gen/`、`.trae/`。
+- **工作区外临时产物**（`D:\TEMP` 的样例工程/脚本/证据、`%LOCALAPPDATA%\AXONCODE STUDIO\` 应用数据）默认不删，需另行确认；详见 `10` 第 3 节。
+- **第二步执行前必须**：确认 GitHub 推送成功 → 生成完整备份压缩包（建议含源码/文档/品牌/.git，排除可再生的 node_modules/dist/target/gen，记录路径+大小+SHA256）→ 用户逐项确认 → 再删除。删除尚未开始。
+
+## 6. 推送与备份记录
+
+### 推送记录（推送后回填）
+
+- 仓库地址：`https://github.com/Guchigagu/AXONCODE-STUDIO`（待推送确认）
+- 默认分支：`main`
+- 首次提交：`4d71893 feat: AXONCODE STUDIO 首个公开版本（只读代码阅读器）`
+- 本批交接文档提交：待提交（`HANDOFF.md`、`docs/handoff/*`）
+- 远端文件数/体检结论：推送后回填
+
+### 备份记录（第二步执行前回填）
+
+- 备份压缩包路径：尚未执行
+- 大小 / 文件数 / SHA256：尚未执行
+- 备份时间：尚未执行
